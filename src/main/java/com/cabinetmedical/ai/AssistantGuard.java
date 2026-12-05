@@ -12,7 +12,8 @@ import java.util.regex.Pattern;
  * Dernier filet de sécurité sur le texte du modèle : si la réponse affirme qu'il n'y a « aucun rendez-vous »
  * alors que le résultat réel de la base indique un total supérieur à 0, le texte du modèle est remplacé par
  * une phrase construite à partir du chiffre de la base. Le détail des données reste affiché à côté.
- * Les autres réponses ne sont jamais modifiées.
+ * Les autres réponses ne sont modifiées que pour retirer le gras Markdown (** et __),
+ * que l'interface n'affiche pas.
  */
 final class AssistantGuard {
 
@@ -24,6 +25,16 @@ final class AssistantGuard {
     }
 
     static String corriger(String reponse, List<AssistantResult.ResultatOutil> resultats) {
+        return corrigerContradiction(nettoyerMarkdown(reponse), resultats);
+    }
+
+    /** Retire le gras Markdown (** et __) : l'interface affiche du texte brut. */
+    static String nettoyerMarkdown(String texte) {
+        return texte == null ? null : texte.replace("**", "").replace("__", "");
+    }
+
+    private static String corrigerContradiction(String reponse,
+            List<AssistantResult.ResultatOutil> resultats) {
         if (reponse == null || reponse.isBlank() || resultats == null || resultats.isEmpty()) {
             return reponse;
         }

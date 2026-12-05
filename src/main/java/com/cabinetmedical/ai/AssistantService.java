@@ -93,6 +93,7 @@ public class AssistantService {
             « par statut », appelle count_appointments avec group_by = doctor, day ou status. N'utilise \
             group_by = none que pour un simple total. Si total_count est supérieur à 0, n'écris jamais \
             « aucun rendez-vous ».
+            15. Écris en texte brut : n'utilise pas de gras Markdown (pas de ** ni de __).
             """;
 
     private final Modele modele;
