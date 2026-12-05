@@ -186,6 +186,9 @@ public class AssistantTools {
         JsonObject reponse = resultat(total == 0 ? "NO_MATCH" : tronque ? "TRUNCATED" : "OK",
                 lignes.size(), tronque, lignes);
         reponse.addProperty("total_count", total);
+        JsonObject comptesParStatut = new JsonObject();
+        parStatut.forEach(o -> comptesParStatut.add(o.get("label").getAsString(), o.get("count")));
+        reponse.add("counts_by_status", comptesParStatut);
         reponse.add("range", enJson(periode));
         return reponse;
     }
@@ -462,5 +465,131 @@ public class AssistantTools {
         JsonObject json = resultat(statut, 0, false, new JsonArray());
         json.addProperty("note", note);
         return json;
+    }
+
+    // ---- Définitions envoyées au modèle (format Ollama, JSON Schema) ----
+
+    /**
+     * Les cinq outils tels que le modèle les voit. Les noms et les arguments doivent rester
+     * identiques à ceux que {@link #executer} accepte (un test le vérifie).
+     */
+    public static JsonArray definitions() {
+        String nomPatient = "Patient last name and/or first name, in any order.";
+        String anneeNaissance = "Birth year, to tell apart patients with the same name.";
+        String finTelephone = "Last 4 digits of the patient's phone number, to tell apart patients with the same name.";
+        String medecin = "Doctor last name, first name (optionally prefixed by Dr) or matricule such as M1.";
+
+        JsonArray outils = new JsonArray();
+
+        JsonObject patients = new JsonObject();
+        propriete(patients, "name", "string", nomPatient);
+        propriete(patients, "birth_year", "integer", anneeNaissance);
+        propriete(patients, "phone_last4", "string", finTelephone);
+        outils.add(definition("find_patients",
+                "Find patients by name. Returns up to 10 candidates with last name, first name, birth year and "
+                + "last 4 phone digits. status AMBIGUOUS means several patients match: never pick one, ask for "
+                + "birth_year or phone_last4.",
+                patients, "name"));
+
+        JsonObject medecins = new JsonObject();
+        propriete(medecins, "query", "string",
+                "Doctor name, matricule or speciality. Omit to list all doctors.");
+        outils.add(definition("find_doctors",
+                "Find doctors by name, matricule or speciality. Returns matricule, last name, first name and speciality.",
+                medecins));
+
+        JsonObject liste = new JsonObject();
+        propriete(liste, "patient_name", "string", nomPatient);
+        propriete(liste, "birth_year", "integer", anneeNaissance);
+        propriete(liste, "phone_last4", "string", finTelephone);
+        propriete(liste, "doctor", "string", medecin);
+        proprietesPeriode(liste);
+        proprieteStatut(liste);
+        propriete(liste, "order", "string", "Sort by date: asc (default) or desc.", "asc", "desc");
+        propriete(liste, "limit", "integer", "Maximum number of rows returned (default 25).");
+        outils.add(definition("list_appointments",
+                "List appointments with date and time, status, doctor and patient names. Filters can be combined. "
+                + "Also returns total_count and counts_by_status for the whole filter, and the resolved range. "
+                + "For one patient, give patient_name (plus birth_year or phone_last4 if ambiguous).",
+                liste));
+
+        JsonObject creneau = new JsonObject();
+        propriete(creneau, "doctor", "string", medecin);
+        propriete(creneau, "patient_name", "string", nomPatient);
+        propriete(creneau, "birth_year", "integer", anneeNaissance);
+        propriete(creneau, "phone_last4", "string", finTelephone);
+        propriete(creneau, "date", "string",
+                "Date as YYYY-MM-DD, or MM-DD without a year (next occurrence).");
+        propriete(creneau, "time", "string", "Time as HH:mm, for example 10:00.");
+        outils.add(definition("check_slot",
+                "Check an exact date and time for a doctor, a patient or both (give doctor and/or patient_name). "
+                + "verdict is AVAILABLE (no non-cancelled appointment at that exact time), OCCUPIED, or NOT_BOOKABLE "
+                + "(past time, or minutes not a multiple of 15: see reasons). rows give the state of each person.",
+                creneau, "date", "time"));
+
+        JsonObject comptes = new JsonObject();
+        propriete(comptes, "group_by", "string",
+                "Group the counts: none (default), doctor, status or day.", "none", "doctor", "status", "day");
+        proprietesPeriode(comptes);
+        propriete(comptes, "doctor", "string", medecin);
+        proprieteStatut(comptes);
+        outils.add(definition("count_appointments",
+                "Count appointments, optionally grouped by doctor, status or day. Returns aggregates only: "
+                + "total_count (the number to report), counts_by_status, and one row {label, count} per group "
+                + "(no rows when group_by is none).",
+                comptes));
+        return outils;
+    }
+
+    private static void proprietesPeriode(JsonObject proprietes) {
+        propriete(proprietes, "period", "string",
+                "Named period resolved by the application (week = Monday to Sunday; upcoming = from now on, "
+                + "planned only). Use period OR date_from/date_to, never both.", Periode.NOMS);
+        propriete(proprietes, "date_from", "string",
+                "First day, as YYYY-MM-DD or MM-DD (current year).");
+        propriete(proprietes, "date_to", "string",
+                "Last day included, as YYYY-MM-DD or MM-DD (current year).");
+    }
+
+    private static void proprieteStatut(JsonObject proprietes) {
+        propriete(proprietes, "status", "string",
+                "ACTIVE (default) = planned and done, cancelled excluded; PLANIFIE; EFFECTUE; ANNULE; "
+                + "ALL = everything including cancelled (use it for a full history).",
+                "ACTIVE", "PLANIFIE", "EFFECTUE", "ANNULE", "ALL");
+    }
+
+    private static void propriete(JsonObject proprietes, String nom, String type, String description,
+                                  String... valeursPermises) {
+        JsonObject propriete = new JsonObject();
+        propriete.addProperty("type", type);
+        propriete.addProperty("description", description);
+        if (valeursPermises.length > 0) {
+            JsonArray valeurs = new JsonArray();
+            for (String valeur : valeursPermises) {
+                valeurs.add(valeur);
+            }
+            propriete.add("enum", valeurs);
+        }
+        proprietes.add(nom, propriete);
+    }
+
+    private static JsonObject definition(String nom, String description, JsonObject proprietes,
+                                         String... obligatoires) {
+        JsonObject parametres = new JsonObject();
+        parametres.addProperty("type", "object");
+        parametres.add("properties", proprietes);
+        JsonArray requis = new JsonArray();
+        for (String champ : obligatoires) {
+            requis.add(champ);
+        }
+        parametres.add("required", requis);
+        JsonObject fonction = new JsonObject();
+        fonction.addProperty("name", nom);
+        fonction.addProperty("description", description);
+        fonction.add("parameters", parametres);
+        JsonObject outil = new JsonObject();
+        outil.addProperty("type", "function");
+        outil.add("function", fonction);
+        return outil;
     }
 }
