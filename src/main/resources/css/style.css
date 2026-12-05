@@ -694,3 +694,27 @@
     -fx-background-color: #F2F7F6;
     -fx-padding: 8 16 16 16;
 }
+
+/* ---------- Section Assistant ---------- */
+.bouton-exemple {
+    -fx-background-radius: 16;
+    -fx-border-radius: 16;
+    -fx-font-size: 12px;
+    -fx-font-weight: normal;
+    -fx-padding: 6 14 6 14;
+}
+
+.bouton-exemple:focused {
+    -fx-padding: 5 13 5 13;
+}
+
+.texte-reponse {
+    -fx-font-size: 15px;
+    -fx-text-fill: #12302B;
+}
+
+.message-avertissement {
+    -fx-background-color: #FFF4DE;
+    -fx-border-color: #EBCB8B;
+    -fx-text-fill: #7A4E00;
+}

@@ -89,6 +89,10 @@ public class AssistantService {
             13. Pour dire combien il y a de rendez-vous, donne le nombre total_count du résultat. Le détail par \
             statut est dans counts_by_status. N'invente aucun nombre. Ne parle de rendez-vous annulés que si ANNULE \
             figure dans counts_by_status ou si on t'en parle.
+            14. Pour « quel médecin a le plus de rendez-vous », « combien par médecin », « par jour » ou \
+            « par statut », appelle count_appointments avec group_by = doctor, day ou status. N'utilise \
+            group_by = none que pour un simple total. Si total_count est supérieur à 0, n'écris jamais \
+            « aucun rendez-vous ».
             """;
 
     private final Modele modele;
@@ -169,7 +173,8 @@ public class AssistantService {
                 continue;
             }
 
-            return new AssistantResult(reponse.content(), resultats, maintenant, fuseau,
+            return new AssistantResult(AssistantGuard.corriger(reponse.content(), resultats), resultats,
+                    maintenant, fuseau,
                     Duration.ofNanos(System.nanoTime() - debut));
         }
     }

@@ -529,7 +529,8 @@ public class AssistantTools {
 
         JsonObject comptes = new JsonObject();
         propriete(comptes, "group_by", "string",
-                "Group the counts: none (default), doctor, status or day.", "none", "doctor", "status", "day");
+                "Group the counts: none (default, one total only), doctor (use it for 'which doctor' or 'per doctor' "
+                + "questions), status, or day (use it for 'per day' questions).", "none", "doctor", "status", "day");
         proprietesPeriode(comptes);
         propriete(comptes, "doctor", "string", medecin);
         proprieteStatut(comptes);

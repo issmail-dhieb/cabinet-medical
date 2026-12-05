@@ -10,6 +10,7 @@ import com.cabinetmedical.service.RendezVousService;
 import com.cabinetmedical.service.ServiceException;
 import com.cabinetmedical.view.MainView;
 import com.cabinetmedical.view.MainView.Section;
+import com.cabinetmedical.view.AssistantView;
 import com.cabinetmedical.view.MedecinView;
 import com.cabinetmedical.view.PatientView;
 import com.cabinetmedical.view.RendezVousView;
@@ -39,6 +40,8 @@ public class MainController {
     private final PatientController controleurPatients;
     private final RendezVousView vueRendezVous;
     private final RendezVousController controleurRendezVous;
+    private AssistantView vueAssistant;
+    private AssistantController controleurAssistant;
 
     public MainController(AuthService authService, MedecinService medecinService,
                           PatientService patientService, RendezVousService rendezVousService,
@@ -72,6 +75,21 @@ public class MainController {
         scene.setRoot(vue.getRacine());
     }
 
+    /** Branche la section Assistant (créée dans Main). Sans cet appel, la section affiche un message d'indisponibilité. */
+    public void brancherAssistant(AssistantView vue, AssistantController controleur) {
+        this.vueAssistant = vue;
+        this.controleurAssistant = controleur;
+    }
+
+    private void afficherAssistant() {
+        if (controleurAssistant == null) {
+            vue.afficherSectionEnPreparation(Section.ASSISTANT);
+            return;
+        }
+        controleurAssistant.ouvrir();
+        vue.afficherContenu(vueAssistant.getRacine());
+    }
+
     private void brancherActions() {
         for (Section section : Section.values()) {
             vue.getBoutonNavigation(section).setOnAction(evenement -> afficherSection(section));
@@ -91,6 +109,7 @@ public class MainController {
                 controleurPatients.ouvrir();
                 vue.afficherContenu(vuePatients.getRacine());
             }
+            case ASSISTANT -> afficherAssistant();
             case RENDEZ_VOUS -> {
                 controleurRendezVous.ouvrir();
                 vue.afficherContenu(vueRendezVous.getRacine());
@@ -111,6 +130,9 @@ public class MainController {
     }
 
     private void seDeconnecter() {
+        if (controleurAssistant != null) {
+            controleurAssistant.fermer();
+        }
         authService.deconnecter();
         apresDeconnexion.run();
     }

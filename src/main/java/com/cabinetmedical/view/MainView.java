@@ -45,7 +45,10 @@ public class MainView {
                         + "Cette section sera disponible prochainement."),
         RENDEZ_VOUS("Rendez-vous",
                 "Agenda du cabinet.",
-                "L'agenda est en cours de reliure. Cette section sera disponible prochainement.");
+                "L'agenda est en cours de reliure. Cette section sera disponible prochainement."),
+        ASSISTANT("Assistant",
+                "Posez une question en français sur les patients, les médecins et les rendez-vous. Lecture seule.",
+                "L'assistant n'est pas disponible pour le moment.");
 
         private final String libelle;
         private final String description;
