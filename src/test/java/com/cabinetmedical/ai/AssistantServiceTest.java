@@ -94,7 +94,8 @@ class AssistantServiceTest {
         ChatMessage systeme = modele.appels.get(0).get(0);
         assertEquals("system", systeme.role());
         String texte = systeme.content();
-        assertTrue(texte.contains("samedi 05/12/2026, 15:00 (fuseau Africa/Tunis)"));
+        assertTrue(texte.contains("samedi 05/12/2026 (fuseau Africa/Tunis)"));
+        assertFalse(texte.contains("15:00"));
         assertTrue(texte.contains("- 2026-12-05 = samedi 05/12/2026 (aujourd'hui)"));
         assertTrue(texte.contains("- 2026-12-06 = dimanche 06/12/2026 (demain)"));
         assertTrue(texte.contains("- 2026-12-07 = lundi 07/12/2026\n"));
@@ -106,6 +107,14 @@ class AssistantServiceTest {
         assertEquals(14, jours);
         assertEquals("user", modele.appels.get(0).get(1).role());
         assertEquals("Bonjour", modele.appels.get(0).get(1).content());
+    }
+
+    @Test
+    void leMessageSystemeNeChangePasPendantUneJournee() {
+        // Sans cela, Ollama relit tout le prompt a chaque question (environ 50 s sur le PC cible).
+        String matin = service.messageSysteme(java.time.LocalDateTime.of(2026, 12, 5, 8, 0));
+        String soir = service.messageSysteme(java.time.LocalDateTime.of(2026, 12, 5, 23, 59));
+        assertEquals(matin, soir);
     }
 
     @Test

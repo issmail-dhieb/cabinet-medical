@@ -84,8 +84,26 @@ public class OllamaClient {
                 .header("Content-Type", "application/json")
                 .POST(HttpRequest.BodyPublishers.ofString(corps.toString(), StandardCharsets.UTF_8)));
         JOURNAL.info(() -> "Réponse du modèle " + config.model() + " en "
-                + Duration.ofNanos(System.nanoTime() - debut).toMillis() + " ms");
+                + Duration.ofNanos(System.nanoTime() - debut).toMillis() + " ms"
+                + " (lecture du prompt : " + nombre(reponse, "prompt_eval_count") + " jetons en "
+                + millisecondes(reponse, "prompt_eval_duration") + " ms ; génération : "
+                + nombre(reponse, "eval_count") + " jetons en "
+                + millisecondes(reponse, "eval_duration") + " ms)");
         return lireMessage(reponse);
+    }
+
+    /** Valeur numérique d'un champ de la réponse d'Ollama ("?" si absent). Jamais de texte utilisateur. */
+    private static String nombre(JsonObject reponse, String champ) {
+        JsonElement valeur = reponse.get(champ);
+        return valeur != null && valeur.isJsonPrimitive() && valeur.getAsJsonPrimitive().isNumber()
+                ? String.valueOf(valeur.getAsLong()) : "?";
+    }
+
+    /** Durée en millisecondes d'un champ donné en nanosecondes ("?" si absent). */
+    private static String millisecondes(JsonObject reponse, String champ) {
+        JsonElement valeur = reponse.get(champ);
+        return valeur != null && valeur.isJsonPrimitive() && valeur.getAsJsonPrimitive().isNumber()
+                ? String.valueOf(valeur.getAsLong() / 1_000_000L) : "?";
     }
 
     private HttpRequest.Builder requete(String chemin) {

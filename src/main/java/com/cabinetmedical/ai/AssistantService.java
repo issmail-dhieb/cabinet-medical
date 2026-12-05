@@ -263,8 +263,9 @@ public class AssistantService {
         StringBuilder texte = new StringBuilder();
         texte.append("Tu es l'assistant du cabinet médical. Tu aides l'administrateur à consulter la base de "
                 + "données (patients, médecins, rendez-vous) en LECTURE SEULE, grâce aux outils fournis.\n\n");
-        texte.append("Date et heure actuelles : ").append(libelleJour(maintenant.toLocalDate())).append(", ")
-                .append(maintenant.format(FORMAT_HEURE)).append(" (fuseau ").append(fuseau.getId()).append(").\n");
+        // Pas d'heure ici : elle change chaque minute et Ollama devrait relire tout le prompt.
+        texte.append("Date actuelle : ").append(libelleJour(maintenant.toLocalDate()))
+                .append(" (fuseau ").append(fuseau.getId()).append(").\n");
         texte.append("Calendrier des ").append(JOURS_CALENDRIER).append(" prochains jours (sert à convertir "
                 + "« demain », « lundi prochain », « le 12 décembre », etc. ; dans les appels d'outils, recopie la date "
                 + "AAAA-MM-JJ de la ligne correspondante) :\n");
