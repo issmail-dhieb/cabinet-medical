@@ -1,119 +1,136 @@
 /* src/main/resources/css/style.css */
 
 /* ==========================================================================
-   Cabinet médical : barre latérale sombre, espace de travail clair
+   Cabinet médical : thème « verre dépoli » sarcelle (Phase 13)
+   Source : UI_UX_DESIGN_SYSTEM.md (valeurs estimées, ajustées pour le contraste)
+
    Palette
-     Espace de travail  #F0F2F5     Surface            #FFFFFF
-     Texte              #1C1E21     Texte secondaire   #65676B
-     Filets             #DADDE1     Bordure de champ   #CED0D4
-     Accent (sarcelle)  #0F766E  survol #115E59  appuyé #134E4A
-     Barre latérale     #101418  survol #1A2228  actif #243139
-     Texte sur sombre   #A7B0B7  (clair #F0F2F5)  accent sur sombre #14B8A6
-     Erreur             #A8231B sur #FDECEA (bord #F5C2BD)
-     Succès / info      #0B5A54 sur #E6F4F1 (bord #B7DED6)
-   Formes : rayon 8 (champs, boutons), 10 (tableaux), 12 (cartes)
+     Fond (dégradé)      #DCEBEC  #A9CFCF  #B7B3DC (halo lavande en haut à droite)
+     Carte               rgba(220,232,230,0.88)   bord clair rgba(255,255,255,0.6)
+     Barre latérale      rgba(207,227,226,0.70)
+     Encre (titres)      #12302B   Texte courant  #1E3A36   Secondaire #4F625F
+     Sarcelle            #1A9199 (focus, accents)  texte #0E6F69  foncé #0E7C82
+     Dégradés sarcelle   bouton / navigation actif #14828A -> #0E6B72
+     Filets              #BFD2D0
+     Erreur              #A8231B sur #FDECEA   Info #0B5A54 sur #E6F4F1
+   Formes : rayon 20 (cartes), 14 (champs, boutons, navigation), 8 (petits badges)
+   Ombres : un seul niveau doux (cartes) + un niveau pour les fenêtres flottantes
+   Police : une seule famille (Segoe UI) ; Poppins possible si elle est embarquée
    ========================================================================== */
 
 /* ---------- Base ---------- */
 .root {
     -fx-font-family: "Segoe UI";
     -fx-font-size: 13px;
-    -fx-text-background-color: #1C1E21;
-    -fx-focus-color: #0F766E;
+    -fx-text-background-color: #1E3A36;
+    -fx-focus-color: #1A9199;
     -fx-faint-focus-color: transparent;
+
+    -app-teal: #1A9199;
+    -app-teal-dark: #0E7C82;
+    -app-teal-text: #0E6F69;
+    -app-ink: #12302B;
+    -app-body: #1E3A36;
+    -app-muted: #4F625F;
+    -app-divider: #BFD2D0;
 }
 
 .racine-ecran {
-    -fx-background-color: #F0F2F5;
+    -fx-background-color: linear-gradient(to top right, #DCEBEC 0%, #A9CFCF 55%, #B7B3DC 100%);
 }
 
 .zone-formulaire {
-    -fx-background-color: #F0F2F5;
+    -fx-background-color: transparent;
     -fx-padding: 24;
 }
 
 .contenu-principal {
-    -fx-background-color: #F0F2F5;
+    -fx-background-color: transparent;
 }
 
-/* Surface blanche arrondie, avec l'unique niveau d'ombre de l'application */
+/* Surface « verre » : remplissage translucide, bord clair, ombre diffuse */
 .carte {
-    -fx-background-color: #FFFFFF;
-    -fx-background-radius: 12;
-    -fx-border-color: #E4E6EB;
+    -fx-background-color: rgba(220, 232, 230, 0.88);
+    -fx-background-radius: 20;
+    -fx-border-color: rgba(255, 255, 255, 0.6);
     -fx-border-width: 1;
-    -fx-border-radius: 12;
-    -fx-effect: dropshadow(gaussian, rgba(16, 20, 24, 0.08), 10, 0, 0, 2);
+    -fx-border-radius: 20;
+    -fx-effect: dropshadow(gaussian, rgba(40, 90, 95, 0.12), 24, 0, 0, 8);
 }
 
-/* ---------- Panneau de marque (connexion) ---------- */
+/* ---------- Panneau de marque (connexion et création du compte) ---------- */
 .panneau-marque {
-    -fx-background-color: #101418;
+    -fx-background-color: linear-gradient(to right, #0F7F86, #0A6B72);
 }
 
 .marque-nom {
     -fx-font-family: "Segoe UI";
-    -fx-font-size: 32px;
+    -fx-font-size: 30px;
     -fx-font-weight: bold;
-    -fx-text-fill: #F0F2F5;
+    -fx-text-fill: #FFFFFF;
 }
 
 .filet-marque {
-    -fx-background-color: #14B8A6;
+    -fx-background-color: rgba(255, 255, 255, 0.85);
     -fx-background-radius: 2;
 }
 
 .marque-slogan {
     -fx-font-size: 14px;
-    -fx-text-fill: #A7B0B7;
+    -fx-text-fill: rgba(255, 255, 255, 0.92);
 }
 
 /* ---------- Textes ---------- */
 .titre-page {
     -fx-font-family: "Segoe UI";
-    -fx-font-size: 26px;
-    -fx-font-weight: bold;
-    -fx-text-fill: #1C1E21;
+    -fx-font-size: 36px;
+    -fx-font-weight: normal;
+    -fx-text-fill: #12302B;
+}
+
+/* Dans une carte (formulaires de connexion) le titre est plus petit pour ne pas se couper */
+.carte > .titre-page {
+    -fx-font-size: 28px;
 }
 
 .titre-section {
     -fx-font-size: 16px;
     -fx-font-weight: bold;
-    -fx-text-fill: #1C1E21;
+    -fx-text-fill: #1E3A36;
 }
 
 .sous-titre {
     -fx-font-size: 13px;
-    -fx-text-fill: #65676B;
+    -fx-text-fill: #4F625F;
 }
 
 .etiquette-champ {
-    -fx-font-size: 12px;
+    -fx-font-size: 11px;
     -fx-font-weight: bold;
-    -fx-text-fill: #65676B;
+    -fx-text-fill: #4F625F;
 }
 
 .texte-aide {
     -fx-font-size: 12px;
-    -fx-text-fill: #65676B;
+    -fx-text-fill: #4F625F;
 }
 
 .etat-vide {
     -fx-font-size: 13px;
-    -fx-text-fill: #65676B;
+    -fx-text-fill: #4F625F;
 }
 
 .regle {
-    -fx-background-color: #E4E6EB;
+    -fx-background-color: #BFD2D0;
 }
 
 /* ---------- Messages ---------- */
 .message {
     -fx-font-size: 13px;
     -fx-padding: 10 14 10 14;
-    -fx-background-radius: 8;
+    -fx-background-radius: 14;
     -fx-border-width: 1;
-    -fx-border-radius: 8;
+    -fx-border-radius: 14;
 }
 
 .message-erreur {
@@ -131,114 +148,114 @@
 /* ---------- Champs de saisie ---------- */
 .text-field,
 .password-field {
-    -fx-background-color: #FFFFFF;
+    -fx-background-color: rgba(255, 255, 255, 0.75);
     -fx-background-insets: 0;
-    -fx-background-radius: 8;
-    -fx-border-color: #CED0D4;
+    -fx-background-radius: 14;
+    -fx-border-color: #BFD2D0;
     -fx-border-width: 1;
-    -fx-border-radius: 8;
-    -fx-padding: 9 12 9 12;
+    -fx-border-radius: 14;
+    -fx-padding: 12 14 12 14;
     -fx-font-size: 14px;
-    -fx-text-fill: #1C1E21;
-    -fx-prompt-text-fill: #70747A;
-    -fx-highlight-fill: #B7DED6;
-    -fx-highlight-text-fill: #1C1E21;
+    -fx-text-fill: #12302B;
+    -fx-prompt-text-fill: #5F706E;
+    -fx-highlight-fill: #A9D3D1;
+    -fx-highlight-text-fill: #12302B;
 }
 
 .text-field:focused,
 .password-field:focused {
     -fx-background-color: #FFFFFF;
-    -fx-border-color: #0F766E;
+    -fx-border-color: #1A9199;
     -fx-border-width: 2;
-    -fx-padding: 8 11 8 11;
+    -fx-padding: 11 13 11 13;
 }
 
-/* Champ de recherche en forme de pilule (classe ajoutée par la vue à la partie 2) */
+/* Champ de recherche (classe ajoutée par les vues) */
 .text-field.champ-recherche {
-    -fx-background-color: #F0F2F5;
-    -fx-background-radius: 20;
-    -fx-border-color: transparent;
-    -fx-border-radius: 20;
-    -fx-padding: 9 16 9 16;
+    -fx-background-color: rgba(255, 255, 255, 0.75);
+    -fx-background-radius: 22;
+    -fx-border-color: #BFD2D0;
+    -fx-border-radius: 22;
+    -fx-padding: 10 18 10 18;
 }
 
 .text-field.champ-recherche:focused {
     -fx-background-color: #FFFFFF;
-    -fx-border-color: #0F766E;
-    -fx-padding: 8 15 8 15;
+    -fx-border-color: #1A9199;
+    -fx-padding: 9 17 9 17;
 }
 
 /* Champ qu'on ne peut plus modifier (matricule d'un médecin existant) */
 .text-field.champ-verrouille {
-    -fx-background-color: #F0F2F5;
-    -fx-text-fill: #65676B;
+    -fx-background-color: rgba(191, 210, 208, 0.45);
+    -fx-text-fill: #4F625F;
 }
 
 .text-field.champ-verrouille:focused {
-    -fx-background-color: #F0F2F5;
+    -fx-background-color: rgba(191, 210, 208, 0.45);
 }
 
 /* ---------- Listes déroulantes ---------- */
 .combo-box {
-    -fx-background-color: #FFFFFF;
+    -fx-background-color: rgba(255, 255, 255, 0.75);
     -fx-background-insets: 0;
-    -fx-background-radius: 8;
-    -fx-border-color: #CED0D4;
+    -fx-background-radius: 14;
+    -fx-border-color: #BFD2D0;
     -fx-border-width: 1;
-    -fx-border-radius: 8;
+    -fx-border-radius: 14;
     -fx-padding: 0;
 }
 
 .combo-box:focused {
     -fx-background-color: #FFFFFF;
-    -fx-border-color: #0F766E;
+    -fx-border-color: #1A9199;
     -fx-border-width: 2;
 }
 
 .combo-box > .list-cell {
     -fx-background-color: transparent;
-    -fx-text-fill: #1C1E21;
+    -fx-text-fill: #12302B;
     -fx-font-size: 14px;
-    -fx-padding: 9 12 9 12;
+    -fx-padding: 12 14 12 14;
 }
 
 .combo-box > .arrow-button {
     -fx-background-color: transparent;
     -fx-background-radius: 0;
-    -fx-padding: 0 12 0 8;
+    -fx-padding: 0 14 0 8;
 }
 
 .combo-box > .arrow-button > .arrow {
-    -fx-background-color: #65676B;
+    -fx-background-color: #0E6F69;
 }
 
 .combo-box-popup > .list-view {
-    -fx-background-color: #FFFFFF;
+    -fx-background-color: #F2F7F6;
     -fx-background-insets: 0;
-    -fx-background-radius: 8;
-    -fx-border-color: #CED0D4;
+    -fx-background-radius: 14;
+    -fx-border-color: rgba(255, 255, 255, 0.8);
     -fx-border-width: 1;
-    -fx-border-radius: 8;
-    -fx-padding: 4;
-    -fx-effect: dropshadow(gaussian, rgba(16, 20, 24, 0.12), 10, 0, 0, 3);
+    -fx-border-radius: 14;
+    -fx-padding: 6;
+    -fx-effect: dropshadow(gaussian, rgba(40, 90, 95, 0.18), 24, 0, 0, 8);
 }
 
 .combo-box-popup .list-cell {
-    -fx-background-color: #FFFFFF;
-    -fx-background-radius: 6;
-    -fx-text-fill: #1C1E21;
+    -fx-background-color: transparent;
+    -fx-background-radius: 10;
+    -fx-text-fill: #12302B;
     -fx-font-size: 14px;
-    -fx-padding: 8 10 8 10;
+    -fx-padding: 9 12 9 12;
 }
 
 .combo-box-popup .list-cell:filled:hover {
-    -fx-background-color: #F0F2F5;
-    -fx-text-fill: #1C1E21;
+    -fx-background-color: rgba(26, 145, 153, 0.12);
+    -fx-text-fill: #12302B;
 }
 
 .combo-box-popup .list-cell:filled:selected {
-    -fx-background-color: #E6F4F1;
-    -fx-text-fill: #0B5A54;
+    -fx-background-color: rgba(26, 145, 153, 0.22);
+    -fx-text-fill: #0A4F4A;
 }
 
 /* ---------- Calendrier (sélecteur de date) ---------- */
@@ -250,50 +267,50 @@
 }
 
 .date-picker > .text-field {
-    -fx-background-radius: 8 0 0 8;
-    -fx-border-radius: 8 0 0 8;
+    -fx-background-radius: 14 0 0 14;
+    -fx-border-radius: 14 0 0 14;
 }
 
 .date-picker > .arrow-button {
-    -fx-background-color: #FFFFFF;
+    -fx-background-color: rgba(255, 255, 255, 0.75);
     -fx-background-insets: 0;
-    -fx-background-radius: 0 8 8 0;
-    -fx-border-color: #CED0D4;
+    -fx-background-radius: 0 14 14 0;
+    -fx-border-color: #BFD2D0;
     -fx-border-width: 1 1 1 0;
-    -fx-border-radius: 0 8 8 0;
-    -fx-padding: 0 12 0 12;
+    -fx-border-radius: 0 14 14 0;
+    -fx-padding: 0 14 0 12;
 }
 
 .date-picker > .arrow-button > .arrow {
-    -fx-background-color: #65676B;
+    -fx-background-color: #0E6F69;
 }
 
 .date-picker-popup {
-    -fx-background-color: #FFFFFF;
+    -fx-background-color: #F2F7F6;
     -fx-background-insets: 0;
-    -fx-background-radius: 10;
-    -fx-border-color: #CED0D4;
+    -fx-background-radius: 20;
+    -fx-border-color: rgba(255, 255, 255, 0.8);
     -fx-border-width: 1;
-    -fx-border-radius: 10;
-    -fx-effect: dropshadow(gaussian, rgba(16, 20, 24, 0.12), 10, 0, 0, 3);
+    -fx-border-radius: 20;
+    -fx-effect: dropshadow(gaussian, rgba(40, 90, 95, 0.18), 24, 0, 0, 8);
 }
 
 .date-picker-popup > .month-year-pane {
-    -fx-background-color: #F0F2F5;
-    -fx-background-radius: 10 10 0 0;
+    -fx-background-color: rgba(26, 145, 153, 0.12);
+    -fx-background-radius: 20 20 0 0;
 }
 
 .date-picker-popup .date-cell {
-    -fx-text-fill: #1C1E21;
-    -fx-background-radius: 6;
+    -fx-text-fill: #12302B;
+    -fx-background-radius: 10;
 }
 
 .date-picker-popup .date-cell:hover {
-    -fx-background-color: #E4E6EB;
+    -fx-background-color: rgba(26, 145, 153, 0.15);
 }
 
 .date-picker-popup .date-cell:selected {
-    -fx-background-color: #0F766E;
+    -fx-background-color: #14828A;
     -fx-text-fill: #FFFFFF;
 }
 
@@ -304,68 +321,79 @@
 }
 
 .combo-box:disabled {
-    -fx-background-color: #F0F2F5;
+    -fx-background-color: rgba(191, 210, 208, 0.45);
 }
 
 .combo-box:disabled > .list-cell {
-    -fx-text-fill: #65676B;
+    -fx-text-fill: #4F625F;
     -fx-opacity: 1;
 }
 
 .date-picker:disabled > .text-field {
-    -fx-background-color: #F0F2F5;
-    -fx-text-fill: #65676B;
+    -fx-background-color: rgba(191, 210, 208, 0.45);
+    -fx-text-fill: #4F625F;
     -fx-opacity: 1;
 }
 
 .date-picker:disabled > .arrow-button {
-    -fx-background-color: #F0F2F5;
+    -fx-background-color: rgba(191, 210, 208, 0.45);
 }
 
-/* ---------- Boutons : secondaire gris, principal sarcelle, danger en contour rouge ---------- */
+/* ---------- Boutons : secondaire translucide, principal en dégradé sarcelle, danger en contour rouge ---------- */
 .button {
-    -fx-background-color: #E4E6EB;
+    -fx-background-color: rgba(255, 255, 255, 0.70);
     -fx-background-insets: 0;
-    -fx-background-radius: 8;
-    -fx-border-color: transparent;
+    -fx-background-radius: 14;
+    -fx-border-color: #BFD2D0;
     -fx-border-width: 1;
-    -fx-border-radius: 8;
-    -fx-text-fill: #1C1E21;
+    -fx-border-radius: 14;
+    -fx-text-fill: #12302B;
     -fx-font-size: 13px;
     -fx-font-weight: bold;
-    -fx-padding: 9 20 9 20;
+    -fx-padding: 11 22 11 22;
     -fx-cursor: hand;
 }
 
 .button:hover {
-    -fx-background-color: #D8DADF;
+    -fx-background-color: #FFFFFF;
+    -fx-effect: dropshadow(gaussian, rgba(40, 90, 95, 0.14), 12, 0, 0, 3);
 }
 
 .button:pressed {
-    -fx-background-color: #CCCFD4;
+    -fx-background-color: rgba(255, 255, 255, 0.45);
+    -fx-effect: null;
 }
 
 .button:focused {
-    -fx-border-color: #0F766E;
+    -fx-border-color: #1A9199;
     -fx-border-width: 2;
-    -fx-padding: 8 19 8 19;
+    -fx-padding: 10 21 10 21;
+}
+
+.button:disabled {
+    -fx-opacity: 0.45;
+    -fx-effect: null;
 }
 
 .bouton-principal {
-    -fx-background-color: #0F766E;
+    -fx-background-color: linear-gradient(to right, #14828A, #0E6B72);
+    -fx-border-color: transparent;
     -fx-text-fill: #FFFFFF;
+    -fx-effect: dropshadow(gaussian, rgba(18, 121, 127, 0.30), 14, 0, 0, 6);
 }
 
 .bouton-principal:hover {
-    -fx-background-color: #115E59;
+    -fx-background-color: linear-gradient(to right, #1A9199, #12797F);
+    -fx-effect: dropshadow(gaussian, rgba(18, 121, 127, 0.38), 16, 0, 0, 7);
 }
 
 .bouton-principal:pressed {
-    -fx-background-color: #134E4A;
+    -fx-background-color: linear-gradient(to right, #0E7077, #0A5C62);
+    -fx-effect: null;
 }
 
 .bouton-principal:focused {
-    -fx-border-color: #101418;
+    -fx-border-color: #12302B;
 }
 
 /* Action destructive : contour rouge, jamais pleine */
@@ -377,6 +405,7 @@
 
 .bouton-danger:hover {
     -fx-background-color: #FDECEA;
+    -fx-effect: null;
 }
 
 .bouton-danger:pressed {
@@ -389,102 +418,108 @@
 
 /* ---------- Navigation de la fenêtre principale ---------- */
 .panneau-navigation {
-    -fx-background-color: #101418;
+    -fx-background-color: rgba(207, 227, 226, 0.70);
+    -fx-border-color: rgba(255, 255, 255, 0.5);
+    -fx-border-width: 0 1 0 0;
 }
 
 .navigation-marque {
     -fx-font-family: "Segoe UI";
-    -fx-font-size: 22px;
+    -fx-font-size: 20px;
     -fx-font-weight: bold;
-    -fx-text-fill: #F0F2F5;
+    -fx-text-fill: #12302B;
 }
 
 .navigation-etiquette {
-    -fx-font-size: 12px;
-    -fx-text-fill: #A7B0B7;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #4F625F;
 }
 
 .navigation-utilisateur {
     -fx-font-size: 14px;
     -fx-font-weight: bold;
-    -fx-text-fill: #F0F2F5;
+    -fx-text-fill: #12302B;
 }
 
 .navigation-element {
     -fx-background-color: transparent;
-    -fx-background-radius: 8;
+    -fx-background-radius: 14;
     -fx-border-color: transparent;
     -fx-border-width: 0;
-    -fx-text-fill: #A7B0B7;
+    -fx-text-fill: #0A5F5A;
     -fx-font-size: 14px;
     -fx-font-weight: normal;
     -fx-padding: 12 16 12 16;
 }
 
 .navigation-element:hover {
-    -fx-background-color: #1A2228;
-    -fx-text-fill: #F0F2F5;
+    -fx-background-color: rgba(255, 255, 255, 0.55);
+    -fx-text-fill: #083F3B;
 }
 
 .navigation-element:pressed {
-    -fx-background-color: #243139;
+    -fx-background-color: rgba(255, 255, 255, 0.35);
 }
 
 .navigation-element:focused {
-    -fx-border-color: #14B8A6;
+    -fx-border-color: #1A9199;
     -fx-border-width: 2;
     -fx-padding: 10 14 10 14;
 }
 
 .navigation-element-actif {
-    -fx-background-color: #243139;
+    -fx-background-color: linear-gradient(to right, #14828A, #0F6E74);
     -fx-text-fill: #FFFFFF;
     -fx-font-weight: bold;
+    -fx-effect: dropshadow(gaussian, rgba(18, 121, 127, 0.30), 14, 0, 0, 6);
 }
 
 .navigation-element-actif:hover {
-    -fx-background-color: #243139;
+    -fx-background-color: linear-gradient(to right, #14828A, #0F6E74);
     -fx-text-fill: #FFFFFF;
 }
 
 .navigation-element-actif:pressed {
-    -fx-background-color: #2B3A44;
+    -fx-background-color: linear-gradient(to right, #0E7077, #0A5C62);
 }
 
 .navigation-element-actif:focused {
-    -fx-border-color: #14B8A6;
+    -fx-border-color: #12302B;
     -fx-border-width: 2;
     -fx-padding: 10 14 10 14;
 }
 
 .bouton-navigation {
     -fx-background-color: transparent;
-    -fx-border-color: #3A464F;
+    -fx-border-color: #8FB5B4;
     -fx-border-width: 1;
-    -fx-text-fill: #F0F2F5;
+    -fx-text-fill: #0A4F4A;
 }
 
 .bouton-navigation:hover {
-    -fx-background-color: #1A2228;
+    -fx-background-color: rgba(255, 255, 255, 0.55);
+    -fx-effect: null;
 }
 
 .bouton-navigation:pressed {
-    -fx-background-color: #243139;
+    -fx-background-color: rgba(255, 255, 255, 0.35);
 }
 
 .bouton-navigation:focused {
-    -fx-border-color: #14B8A6;
+    -fx-border-color: #1A9199;
     -fx-border-width: 2;
-    -fx-padding: 8 19 8 19;
+    -fx-padding: 10 21 10 21;
 }
 
 /* ---------- Tableau de bord : chiffres du cabinet ---------- */
 .registre {
-    -fx-background-color: #FFFFFF;
-    -fx-background-radius: 12;
-    -fx-border-color: #E4E6EB;
+    -fx-background-color: rgba(220, 232, 230, 0.88);
+    -fx-background-radius: 20;
+    -fx-border-color: rgba(255, 255, 255, 0.6);
     -fx-border-width: 1;
-    -fx-border-radius: 12;
+    -fx-border-radius: 20;
+    -fx-effect: dropshadow(gaussian, rgba(40, 90, 95, 0.12), 24, 0, 0, 8);
     -fx-padding: 8 24 8 24;
 }
 
@@ -494,14 +529,15 @@
 
 .chiffre {
     -fx-font-family: "Segoe UI";
-    -fx-font-size: 30px;
-    -fx-font-weight: bold;
-    -fx-text-fill: #0F766E;
+    -fx-font-size: 32px;
+    -fx-font-weight: normal;
+    -fx-text-fill: #12302B;
 }
 
 .libelle-chiffre {
-    -fx-font-size: 14px;
-    -fx-text-fill: #1C1E21;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #4F625F;
 }
 
 /* ---------- Défilement ---------- */
@@ -520,13 +556,13 @@
 }
 
 .scroll-bar .thumb {
-    -fx-background-color: #BCC0C4;
+    -fx-background-color: rgba(14, 111, 105, 0.35);
     -fx-background-radius: 10;
     -fx-background-insets: 2;
 }
 
 .scroll-bar .thumb:hover {
-    -fx-background-color: #9DA1A6;
+    -fx-background-color: rgba(14, 111, 105, 0.55);
 }
 
 .scroll-bar .track {
@@ -535,68 +571,72 @@
     -fx-border-color: transparent;
 }
 
-/* ---------- Tableaux ---------- */
+/* ---------- Tableaux : liste sans cadre lourd, filets fins, pas de zébrure ---------- */
 .table-view {
-    -fx-background-color: #FFFFFF;
+    -fx-background-color: rgba(220, 232, 230, 0.88);
     -fx-background-insets: 0;
-    -fx-background-radius: 10;
-    -fx-border-color: #DADDE1;
+    -fx-background-radius: 20;
+    -fx-border-color: rgba(255, 255, 255, 0.6);
     -fx-border-width: 1;
-    -fx-border-radius: 10;
-    -fx-control-inner-background: #FFFFFF;
-    -fx-control-inner-background-alt: #FFFFFF;
+    -fx-border-radius: 20;
+    -fx-control-inner-background: transparent;
+    -fx-control-inner-background-alt: transparent;
     -fx-table-cell-border-color: transparent;
     -fx-padding: 0;
+    -fx-effect: dropshadow(gaussian, rgba(40, 90, 95, 0.12), 24, 0, 0, 8);
 }
 
-/* L'en-tête reste blanc : ses coins carrés ne dépassent pas des coins arrondis du tableau */
 .table-view .column-header-background {
-    -fx-background-color: #FFFFFF;
+    -fx-background-color: transparent;
     -fx-background-insets: 0;
-    -fx-background-radius: 10 10 0 0;
+    -fx-background-radius: 20 20 0 0;
 }
 
 .table-view .column-header,
 .table-view .filler {
     -fx-background-color: transparent;
     -fx-size: 34px;
-    -fx-border-color: transparent transparent #DADDE1 transparent;
+    -fx-border-color: transparent transparent #BFD2D0 transparent;
     -fx-border-width: 0 0 1 0;
 }
 
 .table-view .column-header .label {
-    -fx-font-size: 12px;
+    -fx-font-size: 11px;
     -fx-font-weight: bold;
-    -fx-text-fill: #65676B;
+    -fx-text-fill: #4F625F;
     -fx-alignment: CENTER_LEFT;
-    -fx-padding: 0 0 0 10;
+    -fx-padding: 0 0 0 14;
 }
 
 .table-row-cell {
-    -fx-background-color: #FFFFFF;
+    -fx-background-color: transparent;
     -fx-background-insets: 0;
-    -fx-border-color: transparent transparent #EDEFF2 transparent;
+    -fx-border-color: transparent transparent #BFD2D0 transparent;
     -fx-border-width: 0 0 1 0;
     -fx-cell-size: 34px;
 }
 
 .table-row-cell:filled:hover {
-    -fx-background-color: #F5F6F7;
+    -fx-background-color: rgba(255, 255, 255, 0.45);
 }
 
 .table-row-cell:filled:selected {
-    -fx-background-color: #E6F4F1;
+    -fx-background-color: rgba(26, 145, 153, 0.20);
 }
 
 .table-row-cell:filled:selected .table-cell {
-    -fx-text-fill: #1C1E21;
+    -fx-text-fill: #12302B;
 }
 
 .table-cell {
-    -fx-text-fill: #1C1E21;
-    -fx-font-size: 13px;
+    -fx-text-fill: #1E3A36;
+    -fx-font-size: 14px;
     -fx-alignment: CENTER_LEFT;
-    -fx-padding: 0 10 0 10;
+    -fx-padding: 0 14 0 14;
+}
+
+.table-view .placeholder .label {
+    -fx-text-fill: #4F625F;
 }
 
 /* ---------- Statuts des rendez-vous : le libellé français est toujours affiché ---------- */
@@ -626,31 +666,31 @@
     -fx-strikethrough: true;
 }
 
-/* ---------- Boîtes de dialogue (actives à la partie 2, quand la feuille de style leur est ajoutée) ---------- */
+/* ---------- Boîtes de dialogue (actives quand AlertUtil leur ajoute la feuille de style) ---------- */
 .dialog-pane {
-    -fx-background-color: #FFFFFF;
+    -fx-background-color: #F2F7F6;
     -fx-font-family: "Segoe UI";
     -fx-font-size: 13px;
 }
 
 .dialog-pane > .content.label {
     -fx-font-size: 14px;
-    -fx-text-fill: #1C1E21;
+    -fx-text-fill: #12302B;
     -fx-padding: 16 24 16 24;
 }
 
 .dialog-pane:header .header-panel {
-    -fx-background-color: #F0F2F5;
+    -fx-background-color: rgba(26, 145, 153, 0.12);
     -fx-padding: 16 24 16 24;
 }
 
 .dialog-pane:header .header-panel .label {
     -fx-font-size: 16px;
     -fx-font-weight: bold;
-    -fx-text-fill: #1C1E21;
+    -fx-text-fill: #12302B;
 }
 
 .dialog-pane > .button-bar > .container {
-    -fx-background-color: #FFFFFF;
+    -fx-background-color: #F2F7F6;
     -fx-padding: 8 16 16 16;
 }

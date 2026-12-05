@@ -2,6 +2,7 @@
 package com.cabinetmedical.view;
 
 import com.cabinetmedical.service.AuthService;
+import java.io.InputStream;
 import javafx.application.Platform;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -11,13 +12,18 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
+import javafx.scene.paint.Color;
+import javafx.scene.shape.Circle;
 
 /**
- * Écran d'accueil : panneau de marque à gauche, formulaire (dans une carte blanche) à droite.
+ * Écran d'accueil : panneau de marque (avec la mascotte) à gauche, formulaire (dans une carte blanche) à droite.
  * Le formulaire est soit la connexion, soit la création du compte administrateur
  * (premier lancement). Cette classe construit uniquement l'interface : aucune logique
  * métier ici, c'est LoginController qui décide quoi afficher.
@@ -26,9 +32,16 @@ public class LoginView {
 
     private static final double LARGEUR_PANNEAU_MARQUE = 340;
     private static final double LARGEUR_FORMULAIRE = 440;
+    private static final String CHEMIN_MASCOTTE = "/images/mascotte.png";
+    private static final double HAUTEUR_MASCOTTE_MAX = 340;
+    private static final double HAUTEUR_MASCOTTE_MIN = 220;
+    private static final double HAUTEUR_MASCOTTE_ETROIT = 260;
+    private static final double LARGEUR_FENETRE_ETROITE = 960;
+    private static final double RAYON_HALO = 130;
 
     private final BorderPane racine = new BorderPane();
     private final StackPane zoneFormulaire = new StackPane();
+    private ImageView imageMascotte;
 
     // Formulaire de connexion
     private final TextField champNomConnexion = new TextField();
@@ -54,6 +67,10 @@ public class LoginView {
         racine.setLeft(construirePanneauMarque());
         zoneFormulaire.getStyleClass().add("zone-formulaire");
         racine.setCenter(zoneFormulaire);
+
+        // La mascotte rétrécit avec la fenêtre : elle ne recouvre jamais la carte du formulaire.
+        racine.widthProperty().addListener((observable, ancienne, nouvelle) -> ajusterMascotte());
+        racine.heightProperty().addListener((observable, ancienne, nouvelle) -> ajusterMascotte());
     }
 
     // ---------- Affichage ----------
@@ -176,14 +193,65 @@ public class LoginView {
         Label slogan = creerTexteMultiligne(
                 "Ici, on soigne les patients. Pas les mots de passe oubliés.", "marque-slogan");
 
-        VBox panneau = new VBox(16, nom, filet, slogan);
+        VBox haut = new VBox(16, nom, filet, slogan);
+
+        Region espace = new Region();
+        VBox.setVgrow(espace, Priority.ALWAYS);
+
+        VBox panneau = new VBox(24, haut, espace);
+        Node mascotte = construireMascotte();
+        if (mascotte != null) {
+            panneau.getChildren().add(mascotte);
+        }
         panneau.getStyleClass().add("panneau-marque");
-        panneau.setAlignment(Pos.CENTER_LEFT);
-        panneau.setPadding(new Insets(40));
+        panneau.setAlignment(Pos.TOP_LEFT);
+        // Pas de marge en bas : la mascotte se tient debout sur le bord du panneau.
+        panneau.setPadding(new Insets(40, 40, 0, 40));
         panneau.setPrefWidth(LARGEUR_PANNEAU_MARQUE);
         panneau.setMinWidth(LARGEUR_PANNEAU_MARQUE);
         panneau.setMaxWidth(LARGEUR_PANNEAU_MARQUE);
         return panneau;
+    }
+
+    /**
+     * Mascotte (image fournie, jamais modifiée) sur un halo translucide, en bas et au centre du panneau.
+     * Renvoie null si l'image est introuvable : l'écran fonctionne alors sans mascotte.
+     */
+    private Node construireMascotte() {
+        try (InputStream flux = getClass().getResourceAsStream(CHEMIN_MASCOTTE)) {
+            if (flux == null) {
+                return null;
+            }
+            imageMascotte = new ImageView(new Image(flux));
+        } catch (java.io.IOException exception) {
+            return null;
+        }
+        imageMascotte.setPreserveRatio(true);
+        imageMascotte.setSmooth(true);
+        imageMascotte.setAccessibleText("Mascotte du cabinet : un chaton médecin");
+        imageMascotte.setFitHeight(HAUTEUR_MASCOTTE_MAX);
+
+        Circle halo = new Circle(RAYON_HALO, Color.rgb(255, 255, 255, 0.10));
+        halo.setMouseTransparent(true);
+
+        StackPane zone = new StackPane(halo, imageMascotte);
+        StackPane.setAlignment(halo, Pos.CENTER);
+        StackPane.setAlignment(imageMascotte, Pos.BOTTOM_CENTER);
+        zone.setMinHeight(HAUTEUR_MASCOTTE_MIN);
+        return zone;
+    }
+
+    /** Hauteur de la mascotte : 340 px dans une fenêtre de 650 px, réduite si la fenêtre est basse ou étroite. */
+    private void ajusterMascotte() {
+        if (imageMascotte == null || racine.getHeight() <= 0) {
+            return;
+        }
+        double hauteur = Math.min(HAUTEUR_MASCOTTE_MAX,
+                Math.max(HAUTEUR_MASCOTTE_MIN, racine.getHeight() - 310));
+        if (racine.getWidth() < LARGEUR_FENETRE_ETROITE) {
+            hauteur = Math.min(hauteur, HAUTEUR_MASCOTTE_ETROIT);
+        }
+        imageMascotte.setFitHeight(hauteur);
     }
 
     private VBox construireFormulaireConnexion() {
