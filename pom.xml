@@ -33,6 +33,13 @@
             <artifactId>sqlite-jdbc</artifactId>
             <version>${sqlite.jdbc.version}</version>
         </dependency>
+        
+        <!-- GSON pour la sérialisation/désérialisation JSON -->
+        <dependency>
+            <groupId>com.google.code.gson</groupId>
+            <artifactId>gson</artifactId>
+            <version>2.14.0</version>
+        </dependency>
 
         <!-- JUnit 5 pour les tests -->
         <dependency>
